@@ -1,0 +1,5 @@
+machine_id,role,process_type,operation_start_min,planned_start_min,window_duration_min,water_volume_l,initial_temp_c,target_temp_c,earliest_start_min,latest_start_min,flexible
+A,source,Process cooling,540,600,30,1000,80,55,600,600,False
+B,source,Hot water discharge,645,690,30,800,70,50,690,690,False
+C,consumer,Cleaning preheat,600,600,30,1000,25,50,600,600,False
+D,consumer,Wash water preheat,690,690,30,800,25,45,630,690,True

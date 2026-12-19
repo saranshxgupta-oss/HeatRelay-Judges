@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760">
+<defs>
+ <linearGradient id="edge"><stop stop-color="#242120"/><stop offset=".18" stop-color="#756d64"/><stop offset=".19" stop-color="#433f3b"/><stop offset=".81" stop-color="#534f49"/><stop offset=".82" stop-color="#302e2c"/><stop offset="1" stop-color="#171919"/></linearGradient>
+ <linearGradient id="floor" x2=".25" y2="1"><stop stop-color="#65605b"/><stop offset="1" stop-color="#393837"/></linearGradient>
+ <pattern id="tread" width="14" height="8" patternUnits="userSpaceOnUse"><path d="M1 4l5 -3m2 0 5 3" stroke="#171718" stroke-width="2"/><path d="M1 5l5 -3m2 0 5 3" stroke="#afa99f"/></pattern>
+ <pattern id="vents" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="8" fill="#191918"/><path d="M5 0v8" stroke="#a9a198"/></pattern>
+ <pattern id="stud" width="60" height="18" patternUnits="userSpaceOnUse"><circle cx="20" cy="9" r="3" fill="#191918" stroke="#92877a"/></pattern>
+ <path id="base" d="M15 254 304 115H696L985 254V619L803 713H197L15 619Z"/>
+ <g id="drain"><rect width="76" height="24" fill="url(#vents)" stroke="#191917" stroke-width="4"/><rect width="76" height="24" fill="none" stroke="#91877c"/></g>
+</defs>
+<use href="#base" y="28" fill="#302823" opacity=".5" style="filter:blur(9px)"/>
+<path d="M15 254H985V638L803 733H197L15 638Z" fill="url(#edge)" stroke="#211d19"/>
+<use href="#base" fill="url(#floor)" stroke="#938a7d" stroke-width="4"/>
+<use href="#base" fill="url(#tread)" opacity=".28"/>
+<use href="#base" fill="none" stroke="#b9ad9d" stroke-width="2" transform="translate(12 10) scale(.976)"/>
+<path d="M35 315 243 213 412 295 205 381Z M965 315 757 213 588 295 795 381Z" fill="#242321" fill-opacity=".35" stroke="#d3a24d" stroke-width="4"/>
+<path d="M412 358H588M412 368H588" stroke="#c69a52" stroke-width="3" stroke-dasharray="14 6"/>
+<use href="#drain" transform="translate(329 665) skewY(-26) skewX(43)"/>
+<use href="#drain" transform="translate(671 665) scale(-1 1) skewY(-26) skewX(43)"/>
+<rect x="201" y="713" width="598" height="18" fill="url(#stud)"/>
+<path d="M40 587 232 496 402 585 217 694Z M960 587 768 496 598 585 783 694Z" fill="#242321" fill-opacity=".35" stroke="#d3a24d" stroke-width="4"/>
+<path d="M412 685H588M412 695H588" stroke="#c69a52" stroke-width="3" stroke-dasharray="14 6"/>
+<use href="#drain" transform="translate(445 411) scale(1.6 .9)"/>
+</svg>

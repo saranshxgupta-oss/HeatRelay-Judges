@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760" aria-hidden="true">
+<defs>
+ <linearGradient id="steel">
+  <stop stop-color="#393432"/><stop offset=".04" stop-color="#988b7e"/><stop offset=".12" stop-color="#ded4c6"/><stop offset=".2" stop-color="#a79989"/><stop offset=".33" stop-color="#fffaf1"/><stop offset=".37" stop-color="#f1e7da"/><stop offset=".51" stop-color="#aa9e92"/><stop offset=".64" stop-color="#665e56"/><stop offset=".69" stop-color="#48433e"/><stop offset=".73" stop-color="#81796f"/><stop offset=".89" stop-color="#d7c6b4"/><stop offset="1" stop-color="#544a40"/>
+ </linearGradient>
+ <linearGradient id="bar" href="#steel" x2="0" y2="1"/>
+ <linearGradient id="copper" x2="0" y2="1"><stop stop-color="#592914"/><stop offset=".16" stop-color="#d67c44"/><stop offset=".3" stop-color="#ffe4bb"/><stop offset=".45" stop-color="#da7b38"/><stop offset=".8" stop-color="#833614"/><stop offset="1" stop-color="#422416"/></linearGradient>
+ <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="621" x2="637">
+  <stop stop-color="#642a10"/><stop offset=".3" stop-color="#cf723b"/>
+  <stop offset=".45" stop-color="#e89a57"/><stop offset=".8" stop-color="#993e13"/>
+  <stop offset="1" stop-color="#602b14"/>
+ </linearGradient>
+ <radialGradient id="contact">
+  <stop stop-color="#120e09" stop-opacity=".95"/>
+  <stop offset=".72" stop-color="#16110d" stop-opacity=".63"/>
+  <stop offset="1" stop-color="#16110d" stop-opacity="0"/>
+ </radialGradient>
+ <g id="union">
+  <rect x="-6" y="-12" width="12" height="24" rx="2" fill="url(#bar)" stroke="#493e35"/>
+  <path d="M-3 -12v24M3 -12v24" stroke="#483020" stroke-width="1.4"/>
+ </g>
+ <g id="supply">
+  <rect y="-9" width="82" height="18" stroke="#542b14" fill="url(#copper)"/>
+  <use href="#union"/><use href="#union" x="82"/>
+ </g>
+ <radialGradient id="ember">
+  <stop stop-color="#fff4c6"/><stop offset=".32" stop-color="#ffb654" stop-opacity=".72"/>
+  <stop offset="1" stop-color="#ef7b21" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="blade" x2=".35" y2="1">
+  <stop stop-color="#e0d7ba"/><stop offset=".45" stop-color="#877f6c"/><stop offset="1" stop-color="#413f37"/>
+ </linearGradient>
+ <path id="vane" d="M-2 -2 Q-7 -10 0 -14 Q5 -15 8 -11 Q3 -10 2 -2Z" fill="url(#blade)"/>
+ <g id="impeller">
+  <use href="#vane"/><use href="#vane" transform="rotate(60)"/><use href="#vane" transform="rotate(120)"/>
+  <use href="#vane" transform="rotate(180)"/><use href="#vane" transform="rotate(240)"/><use href="#vane" transform="rotate(300)"/>
+ </g>
+ <g id="guard" fill="none" stroke="#312e28">
+  <circle r="16" stroke="url(#steel)" stroke-width="3"/>
+  <circle r="12"/><circle r="8"/><path d="M-15 0H15M0 -15V15"/>
+  <circle r="4" fill="url(#bar)"/><circle r="1.5" fill="#544d42"/>
+ </g>
+ <g id="shine">
+  <ellipse cy="72" rx="117" ry="25" fill="url(#ember)" opacity=".53"/>
+  <ellipse rx="92" ry="89" fill="url(#ember)" opacity=".48"/>
+  <path d="M-48 -37L9 -59L53 -41M-48 -30L9 -52" fill="none" stroke="#ffdc97" stroke-width="2" opacity=".72"/>
+ </g>
+</defs>
+<!-- Local transparent layers share the deck coordinate system. -->
+<g fill="url(#contact)">
+ <ellipse cx="209" cy="328" rx="178" ry="52" transform="rotate(11 209 328)"/>
+ <ellipse cx="520" cy="349" rx="102" ry="29"/>
+ <ellipse cx="796" cy="353" rx="138" ry="45"/>
+</g>
+<g style="filter:drop-shadow(5px 8px 5px #17100980)">
+ <image data-machine="A" href="app/static/cooling.png" x="27" y="58" width="351" height="351"/>
+ <image data-machine="C" href="app/static/preheat.png" x="612" y="47" width="341" height="341"/>
+ <image href="app/static/exchanger.png" x="414" y="184" width="196" height="196"/>
+</g>
+<!-- Illustrative fans and transfer lamps -->
+<g class="unit unit-A">
+ <g transform="translate(67 213) skewY(16) scale(.96 1.35)">
+  <circle r="17" fill="#191a16"/><use class="rotor" href="#impeller"/><use href="#guard"/>
+ </g>
+ <g transform="translate(106 294)">
+  <circle class="pilot" r="5" stroke="#40392e" stroke-width="2"/>
+  <circle class="lamp" r="12" fill="url(#ember)"/>
+ </g>
+ <use class="shine" href="#shine" x="512" y="282"/>
+</g>
+<!-- Separate circuits terminate on opposite faces of the plate pack. -->
+<g class="pipe feed-a" transform="translate(357 244) scale(.98 1)">
+ <use href="#supply"/><g class="arrows"><path d="M5 0H77" class="spark halo"/><path d="M5 0H77" class="spark tail"/><path d="M5 0H77" class="spark core"/></g>
+</g>
+<g class="pipe to-c" transform="translate(586 241) scale(1.025 1)">
+ <use href="#supply"/><g class="arrows"><path d="M5 0H77" class="spark halo"/><path d="M5 0H77" class="spark tail"/><path d="M5 0H77" class="spark core"/></g>
+</g>
+<g transform="translate(357 288) rotate(21)">
+ <rect y="-8" width="86" height="16" fill="url(#bar)" stroke="#453a32"/>
+ <use href="#union"/><use href="#union" x="86"/>
+</g>
+<g transform="translate(586 319) rotate(-24)">
+ <rect y="-8" width="92" height="16" fill="url(#bar)" stroke="#453a32"/>
+ <use href="#union"/><use href="#union" x="92"/>
+</g>
+<!-- Front row. Port centres are measured in the shared deck viewBox. -->
+<g fill="url(#contact)">
+ <ellipse cx="210" cy="631" rx="170" ry="50" transform="rotate(12 210 631)"/>
+ <ellipse cx="514" cy="656" rx="102" ry="35"/>
+ <ellipse cx="800" cy="637" rx="168" ry="48" transform="rotate(-12 800 637)"/>
+</g>
+<g style="filter:drop-shadow(5px 8px 5px #17100980)">
+ <image data-machine="B" href="app/static/discharge.png" x="32" y="450" width="378" height="252"/>
+ <image data-machine="D" href="app/static/wash.png" x="627" y="450" width="363" height="242"/>
+ <image href="app/static/exchanger.png" x="414" y="507" width="196" height="196"/>
+</g>
+<g class="unit unit-B">
+ <g transform="translate(93 523) skewY(14) scale(.72 1.04)">
+  <circle r="17" fill="#191a16"/><use class="rotor" href="#impeller"/><use href="#guard"/>
+ </g>
+ <g transform="translate(212 592)">
+  <circle class="pilot" r="5" stroke="#40392e" stroke-width="2"/>
+  <circle class="lamp" r="12" fill="url(#ember)"/>
+ </g>
+ <use class="shine" href="#shine" x="512" y="605"/>
+</g>
+<g class="pipe feed-b" transform="translate(359 564) scale(.96 1)">
+ <use href="#supply"/><g class="arrows"><path d="M5 0H77" class="spark halo"/><path d="M5 0H77" class="spark tail"/><path d="M5 0H77" class="spark core"/></g>
+</g>
+<g class="pipe to-d" transform="translate(586 563) rotate(-3) scale(.93 1)">
+ <use href="#supply"/><g class="arrows"><path d="M5 0H77" class="spark halo"/><path d="M5 0H77" class="spark tail"/><path d="M5 0H77" class="spark core"/></g>
+</g>
+<g transform="translate(359 606) rotate(24)">
+ <rect y="-8" width="85" height="16" fill="url(#bar)" stroke="#453a32"/>
+ <use href="#union"/><use href="#union" x="85"/>
+</g>
+<g transform="translate(586 642) rotate(-34)">
+ <rect y="-8" width="92" height="16" fill="url(#bar)" stroke="#453a32"/>
+ <use href="#union"/><use href="#union" x="92"/>
+</g>
+<!-- Selectable conceptual overlays, independent of physical plumbing. -->
+<g class="cross" fill="none" stroke-linejoin="round">
+ <path id="AD" d="M586 241H612Q629 241 629 258V541Q629 559 647 559H662"/>
+ <path id="BC" d="M586 563H593Q607 563 607 549V258Q607 241 624 241H670"/>
+ <g class="ad"><use href="#AD" class="spark halo"/><use href="#AD" class="spark tail"/><use href="#AD" class="spark core"/></g>
+ <g class="bc"><use href="#BC" class="spark halo"/><use href="#BC" class="spark tail"/><use href="#BC" class="spark core"/></g>
+</g>
+<defs>
+ <g id="isolation">
+  <circle class="ring" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+  <circle r="14" fill="#30201d" stroke="currentColor" stroke-width="2"/>
+  <path d="M-6 -6L6 6M6 -6L-6 6" stroke="currentColor" stroke-width="4"/>
+ </g>
+</defs>
+<g class="breaks">
+ <use href="#isolation" x="398" y="564"/><use href="#isolation" x="624" y="561"/>
+</g>
+<g class="signal" transform="translate(511 456)">
+ <circle class="beacon" r="29" fill="currentColor" opacity=".24"/>
+ <circle r="19" fill="#242420" stroke="currentColor" stroke-width="3"/>
+ <path class="fault" d="M0 -10V3M0 7V11" stroke="currentColor" stroke-width="5"/>
+ <path class="return" d="M-10 0L-3 7L11 -8" fill="none" stroke="currentColor" stroke-width="4"/>
+</g>
+</svg>
